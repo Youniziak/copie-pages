@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Copie des pages : fenêtre des cookies en anglais</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Page d'essai de outils/copie_page.js : une fenêtre des cookies dont les boutons sont en anglais, comme sur des pages
+     en anglais qui utilisent Axeptio ; l'outil doit la refuser avec « No, thanks ». -->
+<h1>Copie des pages : fenêtre des cookies en anglais</h1>
+<p>Un texte écrit dans la page.</p>
+<div id="cookies" role="dialog" aria-label="Cookies" lang="en" style="position: fixed; bottom: 16px; left: 16px; width: 360px; padding: 16px; background: #fff; border: 2px solid #222">
+<p>It's time we talk about cookies.</p>
+<button type="button" id="non">No, thanks - Close without accepting cookies</button>
+<button type="button" id="oui">OK! - Accept all cookies</button>
+</div>
+<script>
+document.getElementById('non').addEventListener('click', () => document.getElementById('cookies').remove());
+document.getElementById('oui').addEventListener('click', () => document.getElementById('cookies').remove());
+</script>
+</body>
+</html>

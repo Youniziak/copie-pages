@@ -1,0 +1,30 @@
+# Dependabot propose les nouvelles versions de ce dont l'outil dépend, une fois par semaine, et seulement 14 jours au
+# moins après leur sortie (le temps qu'une version abîmée ou piégée soit repérée et retirée). Chaque proposition passe
+# par l'essai complet (.github/workflows/essai.yml) ; si l'essai réussit, elle est acceptée toute seule.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      verifications:
+        patterns: ["eslint", "@eslint/js", "globals", "typescript", "@types/node", "c8"]
+    ignore:
+      # les types de Node suivent la version de Node utilisée (22), pas la dernière
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14

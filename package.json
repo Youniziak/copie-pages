@@ -1,0 +1,24 @@
+{
+  "name": "copie-pages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Copier une page web avec tout ce que le navigateur reçoit, la rejouer sans réseau, et la comparer à une autre date.",
+  "license": "EUPL-1.2",
+  "scripts": {
+    "test": "npm run lint && npm run types",
+    "lint": "eslint outils",
+    "types": "tsc -p tsconfig.json",
+    "essai": "bash outils/essai_copie_page.sh"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.7",
+    "c8": "12.0.0",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "typescript": "7.0.2"
+  }
+}

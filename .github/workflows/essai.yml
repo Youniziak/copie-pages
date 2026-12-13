@@ -1,0 +1,60 @@
+# L'essai de l'outil, tout seul : à chaque changement, sur chaque proposition de Dependabot, et chaque semaine (pour voir
+# si un changement de la machine de GitHub casse quelque chose). Une proposition de Dependabot qui réussit l'essai est
+# acceptée toute seule (décision de l'auteur, 13 décembre 2026) ; si l'essai échoue, elle attend, avec ce qui casse.
+# Durée : environ huit minutes, dont cinq pour l'essai lui-même.
+name: essai
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"   # chaque lundi à 4 h 17, temps universel
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Installer les versions notées
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          python3 -m pip install -r requirements.txt -r requirements-dev.txt
+      - name: ESLint, le code JavaScript relu sans le lancer
+        run: npm run lint
+      - name: Types, les fonctions de Playwright que l'outil utilise existent encore
+        run: npm run types
+      - name: Ruff, les outils en Python relus sans les lancer
+        run: ruff check outils
+      - name: Essai sur les pages aux fautes posées
+        run: NODE_V8_COVERAGE=coverage/tmp bash outils/essai_copie_page.sh
+      - name: Ce que l'essai a fait tourner dans l'outil (lignes jamais lancées)
+        run: npx c8 report --temp-directory coverage/tmp --reporter text --include outils/copie_page.js
+
+  fusion:
+    needs: essai
+    # seulement une proposition de Dependabot, et seulement si l'essai a réussi
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Accepter la mise à jour
+        run: gh pr merge --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

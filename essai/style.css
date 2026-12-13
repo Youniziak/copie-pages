@@ -1,0 +1,4 @@
+/* Page d'essai de la copie des pages : une feuille de style à part, pour qu'elle passe par le réseau. */
+body { font-family: sans-serif; background: #fff; color: #222; margin: 24px; }
+h1 { color: rgb(3, 116, 204); }
+a:focus { outline: 3px solid rgb(3, 116, 204); outline-offset: 2px; }

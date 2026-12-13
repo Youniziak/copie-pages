@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Copie des pages : bloc animé et en-tête fixe</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* comme les animations de Webflow : le bloc apparaît quand il arrive à l'écran, et disparaît quand il en sort */
+  .entete { position: fixed; top: 0; left: 0; right: 0; height: 60px; background: rgb(220, 30, 30); color: #fff; z-index: 10; }
+  .anime { width: 1000px; height: 300px; background: rgb(3, 116, 204); color: #fff; opacity: 0; transition: opacity 0.4s; }
+  .anime.vu { opacity: 1; }
+</style>
+</head>
+<body>
+<!-- Page d'essai de outils/copie_page.js : la photo de la page entière d'un coup rate le bloc animé (hors de l'écran, il
+     est caché) ; la photo écran par écran doit le montrer, sans répéter l'en-tête fixe sur chaque écran. -->
+<div class="entete">En-tête fixe</div>
+<h1 style="margin-top: 80px">Copie des pages : bloc animé et en-tête fixe</h1>
+<p>Un texte écrit dans la page.</p>
+<div style="height: 2000px"></div>
+<div class="anime" id="bloc"><p>Un bloc qui apparaît quand il arrive à l'écran.</p></div>
+<div style="height: 1500px"></div>
+<p>Fin de la page.</p>
+<script>
+new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vu', e.isIntersecting))).observe(document.getElementById('bloc'));
+</script>
+</body>
+</html>

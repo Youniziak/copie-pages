@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Copie des pages : fenêtre des cookies qui s'ouvre tard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Page d'essai de outils/copie_page.js : une fenêtre des cookies qui ne s'ouvre en grand qu'au bout de 4 secondes, comme
+     celle d'Axeptio, et dont les boutons ne sont pas cherchés par l'outil (« Fermer », « Tout accepter »). L'outil cherche
+     son bouton 8 secondes, en vain, puis continue : la copie voit la fenêtre ouverte. Le rejeu doit attendre de même. -->
+<h1>Copie des pages : fenêtre des cookies qui s'ouvre tard</h1>
+<p>Un texte écrit dans la page.</p>
+<div id="cookies" role="dialog" aria-label="Cookies" style="position: fixed; bottom: 16px; left: 16px; width: 360px; padding: 16px; background: #fff; border: 2px solid #222">
+<button type="button">Gérer les cookies</button>
+</div>
+<script>
+setTimeout(() => {
+  document.getElementById('cookies').innerHTML = '<h2>Parlons des cookies</h2><p>Ils nous aident à mieux vous connaître.</p>'
+    + '<button type="button">Fermer</button> <button type="button">Tout accepter</button>';
+}, 4000);
+</script>
+</body>
+</html>

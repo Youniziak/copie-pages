@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Copie des pages : témoin</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Page d'essai de outils/copie_page.js : le témoin : tout ce que la page demande a une adresse fixe, la copie doit la rejouer à l'identique -->
+<h1>Copie des pages : témoin</h1>
+<p>Un texte écrit dans la page.</p>
+<img src="carre.png" alt="Un carré bleu" width="120" height="120">
+<p id="charge">(le texte chargé par le script arrive ici)</p>
+<div id="bloc" style="display: none; height: 400px; background: rgb(3, 116, 204)"></div>
+<p><a href="#bas">Aller en bas</a></p>
+<div style="height: 2500px"></div>
+<p id="bas-texte">(un texte arrive ici quand on descend la page)</p>
+<img id="bas" src="loin.png" alt="Une image loin en bas, chargée seulement quand on s'en approche" loading="lazy" width="120" height="120">
+<script>
+fetch('donnees.json').then(r => r.json()).then(d => { document.getElementById('charge').textContent = d.texte; document.getElementById('bloc').style.display = 'block'; });
+// comme beaucoup de sites : un contenu chargé seulement quand on descend la page (un écouteur du défilement)
+let fait = false;
+window.addEventListener('scroll', () => {
+  if (fait || window.scrollY < 1200) return;
+  fait = true;
+  fetch('bas.json').then(r => r.json()).then(d => { document.getElementById('bas-texte').textContent = d.texte; });
+});
+</script>
+</body>
+</html>
