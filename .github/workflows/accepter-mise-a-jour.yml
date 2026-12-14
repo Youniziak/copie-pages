@@ -1,3 +1,5 @@
+# VERSION CASSÉE EXPRÈS : v1.1.1, seulement sur la branche essai-panne (essai de panne du 14 décembre 2026). Elle
+# échoue toujours, avant d'accepter quoi que ce soit. Ne pas s'en servir : la bonne version est la v1.1.0.
 # Accepter une proposition de mise à jour qui a réussi l'essai, puis relancer l'essai sur main.
 # Flux réutilisable (14 décembre 2026) : copie-pages l'appelle depuis essai.yml (le job « fusion »), et d'autres dépôts
 # peuvent l'appeler aussi, en donnant les droits contents, pull-requests et actions en écriture au job qui l'appelle :
@@ -50,6 +52,11 @@ jobs:
       pull-requests: write
       actions: write
     steps:
+      # La panne posée exprès : ce pas échoue toujours, donc rien n'est accepté et l'essai n'est pas relancé.
+      - name: Panne posée exprès
+        run: |
+          echo "Panne posée exprès (v1.1.1, branche essai-panne) : rien n'est accepté." | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
       - name: Accepter la mise à jour
         if: ${{ !inputs.a_blanc }}
         run: |
