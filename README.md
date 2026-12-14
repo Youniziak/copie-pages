@@ -111,9 +111,11 @@ essayée : elle l'est maintenant.
   principale, avec toutes les mises à jour ensemble. Si l'essai échoue, la proposition attend, avec ce qui casse.
 - Ce travail (accepter, puis relancer l'essai) est un flux réutilisable, `.github/workflows/accepter-mise-a-jour.yml`.
   Un autre dépôt peut l'appeler par
-  `uses: Youniziak/copie-pages/.github/workflows/accepter-mise-a-jour.yml@<commit>`, en donnant au job qui l'appelle
-  les droits contents, pull-requests et actions en écriture. Lancé à la main (onglet Actions), il est à blanc par
-  défaut : il lit la proposition sans l'accepter, puis relance l'essai sur la branche principale.
+  `uses: Youniziak/copie-pages/.github/workflows/accepter-mise-a-jour.yml@v1.1.0`, en donnant au job qui l'appelle
+  les droits contents, pull-requests et actions en écriture. Ses versions sont des étiquettes git (v1.0.0, v1.1.0…) :
+  Dependabot, dans le dépôt qui l'appelle, propose chaque nouvelle version, qui passe par l'essai de ce dépôt. Lancé
+  à la main (onglet Actions), il est à blanc par défaut : il lit la proposition sans l'accepter, puis relance l'essai
+  sur la branche principale.
 - Si on modifie le fichier de l'essai pendant qu'une proposition pour les actions de GitHub est ouverte, GitHub refuse
   ensuite de l'accepter toute seule (« without `workflows` permission »). Il faut alors la mettre à jour avec la
   branche principale : bouton « Update branch » sur la page de la proposition, s'il y est, ou

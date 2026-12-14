@@ -1,7 +1,9 @@
 # Accepter une proposition de mise à jour qui a réussi l'essai, puis relancer l'essai sur main.
 # Flux réutilisable (14 décembre 2026) : copie-pages l'appelle depuis essai.yml (le job « fusion »), et d'autres dépôts
 # peuvent l'appeler aussi, en donnant les droits contents, pull-requests et actions en écriture au job qui l'appelle :
-#   uses: Youniziak/copie-pages/.github/workflows/accepter-mise-a-jour.yml@<commit>
+#   uses: Youniziak/copie-pages/.github/workflows/accepter-mise-a-jour.yml@v1.1.0
+# Ses versions sont des étiquettes git, que Dependabot sait suivre : v1.0.0 (14 décembre 2026), puis v1.1.0 (le même,
+# qui écrit en plus un résumé sur la page de chaque passage).
 # On peut aussi le lancer à la main (onglet Actions, « accepter-mise-a-jour », Run workflow). Il est alors à blanc par
 # défaut : il lit la proposition sans l'accepter, puis relance l'essai sur main.
 name: accepter-mise-a-jour
@@ -50,7 +52,9 @@ jobs:
     steps:
       - name: Accepter la mise à jour
         if: ${{ !inputs.a_blanc }}
-        run: gh pr merge --merge "$PROPOSITION"
+        run: |
+          gh pr merge --merge "$PROPOSITION"
+          echo "- Proposition acceptée : $PROPOSITION" >> "$GITHUB_STEP_SUMMARY"
         env:
           PROPOSITION: ${{ inputs.proposition }}
           GH_TOKEN: ${{ github.token }}
@@ -58,14 +62,16 @@ jobs:
         if: ${{ inputs.a_blanc }}
         run: |
           gh pr view "$PROPOSITION" --json number,state,author \
-            --jq '"proposition n° \(.number), \(.state), par \(.author.login)"'
+            --jq '"proposition n° \(.number), \(.state), par \(.author.login)"' | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           PROPOSITION: ${{ inputs.proposition }}
           GH_TOKEN: ${{ github.token }}
       # GitHub ne relance pas l'essai après une acceptation faite par un flux : on le relance, pour essayer main avec
       # toutes les mises à jour ensemble.
       - name: Relancer l'essai sur main
-        run: gh workflow run "$FLUX" --repo "$GITHUB_REPOSITORY" --ref main
+        run: |
+          gh workflow run "$FLUX" --repo "$GITHUB_REPOSITORY" --ref main
+          echo "- Essai relancé sur main : $FLUX" >> "$GITHUB_STEP_SUMMARY"
         env:
           FLUX: ${{ inputs.flux }}
           GH_TOKEN: ${{ github.token }}
