@@ -52,9 +52,16 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
       - name: Accepter la mise à jour
         run: gh pr merge --merge "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # GitHub ne relance pas l'essai après une acceptation faite par ce flux : on le relance, pour essayer main avec
+      # toutes les mises à jour ensemble
+      - name: Relancer l'essai sur main
+        run: gh workflow run essai.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
