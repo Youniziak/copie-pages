@@ -1,9 +1,11 @@
 # Dependabot propose les nouvelles versions de ce dont l'outil dépend, une fois par semaine, et seulement 14 jours au
 # moins après leur sortie (le temps qu'une version abîmée ou piégée soit repérée et retirée). Chaque proposition passe
 # par l'essai complet (.github/workflows/essai.yml) ; si l'essai réussit, elle est acceptée toute seule.
-# Une seule proposition par sorte de mise à jour (groupes) : le 14 décembre 2026, deux propositions séparées pour des
-# actions voisines dans le même fichier ont réussi l'essai, mais n'ont pas pu être acceptées (lignes voisines changées
-# par une proposition acceptée juste avant).
+# Une seule proposition par sorte de mise à jour (groupes). Le 14 décembre 2026, trois propositions séparées changeaient
+# le fichier de l'essai, et toutes ont réussi l'essai. La première a été acceptée. La deuxième est entrée en conflit
+# avec elle (lignes voisines) : Dependabot l'a refaite, puis elle a été acceptée. La troisième a été refusée par GitHub
+# (« without `workflows` permission ») tant qu'elle n'était pas faite sur la dernière version de ce fichier ; mise à
+# jour avec la branche principale, elle a été acceptée.
 version: 2
 updates:
   - package-ecosystem: npm

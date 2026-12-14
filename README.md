@@ -109,6 +109,11 @@ essayée : elle l'est maintenant.
   proposition de Dependabot, et chaque lundi.
 - Une proposition de Dependabot qui réussit l'essai est acceptée toute seule, puis l'essai est relancé sur la branche
   principale, avec toutes les mises à jour ensemble. Si l'essai échoue, la proposition attend, avec ce qui casse.
+- Si on modifie le fichier de l'essai pendant qu'une proposition pour les actions de GitHub est ouverte, GitHub refuse
+  ensuite de l'accepter toute seule (« without `workflows` permission »). Il faut alors la mettre à jour avec la
+  branche principale : bouton « Update branch » sur la page de la proposition, s'il y est, ou
+  `gh api -X PUT repos/<compte>/<dépôt>/pulls/<numéro>/update-branch`. L'essai repart, puis l'acceptation se fait
+  toute seule (constaté le 14 décembre 2026 ; la commande de Dependabot qui refait une proposition n'avait rien fait).
 
 ## Les règles
 
