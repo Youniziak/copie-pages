@@ -103,11 +103,12 @@ essayée : elle l'est maintenant.
 
 - Les versions de ce dont l'outil dépend sont notées : `package.json`, `package-lock.json`, `requirements.txt`.
 - Dependabot propose chaque semaine les nouvelles versions de Playwright, des outils de vérification, de Pillow et des
-  actions de GitHub, 14 jours au moins après leur sortie.
+  actions de GitHub, 14 jours au moins après leur sortie. Une seule proposition par sorte de mise à jour (paquets npm,
+  paquets Python, actions de GitHub), pour que deux propositions ne changent pas les mêmes lignes.
 - L'essai complet tourne tout seul sur GitHub (`.github/workflows/essai.yml`) : à chaque changement, sur chaque
   proposition de Dependabot, et chaque lundi.
-- Une proposition de Dependabot qui réussit l'essai est acceptée toute seule. Si l'essai échoue, elle attend, avec ce
-  qui casse.
+- Une proposition de Dependabot qui réussit l'essai est acceptée toute seule, puis l'essai est relancé sur la branche
+  principale, avec toutes les mises à jour ensemble. Si l'essai échoue, la proposition attend, avec ce qui casse.
 
 ## Les règles
 
