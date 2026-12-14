@@ -46,22 +46,14 @@ jobs:
 
   fusion:
     needs: essai
-    # seulement une proposition de Dependabot, et seulement si l'essai a réussi
+    # seulement une proposition de Dependabot, et seulement si l'essai a réussi. Le travail (accepter, puis relancer
+    # l'essai sur main) est dans le flux réutilisable accepter-mise-a-jour.yml, que d'autres dépôts peuvent appeler.
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
-    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pull-requests: write
       actions: write
-    steps:
-      - name: Accepter la mise à jour
-        run: gh pr merge --merge "$PR_URL"
-        env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      # GitHub ne relance pas l'essai après une acceptation faite par ce flux : on le relance, pour essayer main avec
-      # toutes les mises à jour ensemble
-      - name: Relancer l'essai sur main
-        run: gh workflow run essai.yml --repo "$GITHUB_REPOSITORY" --ref main
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    uses: ./.github/workflows/accepter-mise-a-jour.yml
+    with:
+      proposition: ${{ github.event.pull_request.html_url }}
+      flux: essai.yml

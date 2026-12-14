@@ -1,0 +1,71 @@
+# Accepter une proposition de mise à jour qui a réussi l'essai, puis relancer l'essai sur main.
+# Flux réutilisable (14 décembre 2026) : copie-pages l'appelle depuis essai.yml (le job « fusion »), et d'autres dépôts
+# peuvent l'appeler aussi, en donnant les droits contents, pull-requests et actions en écriture au job qui l'appelle :
+#   uses: Youniziak/copie-pages/.github/workflows/accepter-mise-a-jour.yml@<commit>
+# On peut aussi le lancer à la main (onglet Actions, « accepter-mise-a-jour », Run workflow). Il est alors à blanc par
+# défaut : il lit la proposition sans l'accepter, puis relance l'essai sur main.
+name: accepter-mise-a-jour
+
+on:
+  workflow_call:
+    inputs:
+      proposition:
+        description: Adresse de la proposition (pull request) à accepter
+        type: string
+        required: true
+      flux:
+        description: Fichier du flux d'essai à relancer sur main après l'acceptation
+        type: string
+        required: true
+      a_blanc:
+        description: Seulement lire la proposition, sans l'accepter
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      proposition:
+        description: Adresse de la proposition (pull request)
+        type: string
+        required: true
+      flux:
+        description: Fichier du flux d'essai à relancer sur main
+        type: string
+        default: essai.yml
+      a_blanc:
+        description: Seulement lire la proposition, sans l'accepter
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  accepter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Accepter la mise à jour
+        if: ${{ !inputs.a_blanc }}
+        run: gh pr merge --merge "$PROPOSITION"
+        env:
+          PROPOSITION: ${{ inputs.proposition }}
+          GH_TOKEN: ${{ github.token }}
+      - name: À blanc, lire la proposition sans l'accepter
+        if: ${{ inputs.a_blanc }}
+        run: |
+          gh pr view "$PROPOSITION" --json number,state,author \
+            --jq '"proposition n° \(.number), \(.state), par \(.author.login)"'
+        env:
+          PROPOSITION: ${{ inputs.proposition }}
+          GH_TOKEN: ${{ github.token }}
+      # GitHub ne relance pas l'essai après une acceptation faite par un flux : on le relance, pour essayer main avec
+      # toutes les mises à jour ensemble.
+      - name: Relancer l'essai sur main
+        run: gh workflow run "$FLUX" --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          FLUX: ${{ inputs.flux }}
+          GH_TOKEN: ${{ github.token }}
